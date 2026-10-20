@@ -18,7 +18,7 @@ export type NavChild = { href: string; label: string };
 export type NavEntry = {
   href: string;
   label: string;
-  number: string;
+  icon: React.ReactNode;
   children?: NavChild[];
 };
 
@@ -47,8 +47,11 @@ export function NavItems({
                   className="gap-3 px-3 text-[15px] data-active:bg-sidebar-primary data-active:font-semibold data-active:text-sidebar-primary-foreground"
                   render={<Link href={item.href} onClick={closeMobile} />}
                 >
-                  <span className="font-mono text-xs opacity-70 group-data-active/menu-button:opacity-100">
-                    {item.number}
+                  <span
+                    aria-hidden="true"
+                    className="flex shrink-0 opacity-70 group-data-active/menu-button:opacity-100 [&_svg]:size-5"
+                  >
+                    {item.icon}
                   </span>
                   <span>{item.label}</span>
                 </SidebarMenuButton>
