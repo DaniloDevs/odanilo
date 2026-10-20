@@ -18,7 +18,7 @@ export async function generateMetadata({
 }: PageProps<"/cases/[slug]">): Promise<Metadata> {
   const { slug } = await params
   const item = await getCase(slug)
-  if (!item) return {}
+  if (!item) return { title: "Página não encontrada" }
   return { title: item.title, description: item.summary }
 }
 

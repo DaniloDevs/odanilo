@@ -1,7 +1,7 @@
-"use client"
+"use client";
 
-import Link from "next/link"
-import { usePathname } from "next/navigation"
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 import {
   SidebarGroup,
@@ -12,71 +12,77 @@ import {
   SidebarMenuSubButton,
   SidebarMenuSubItem,
   useSidebar,
-} from "@/components/ui/sidebar"
+} from "@/components/ui/sidebar";
 
-export type NavChild = { href: string; label: string }
+export type NavChild = { href: string; label: string };
 export type NavEntry = {
-  href: string
-  label: string
-  number: string
-  children?: NavChild[]
-}
+  href: string;
+  label: string;
+  number: string;
+  children?: NavChild[];
+};
 
 export function NavItems({
   items,
   pathname,
 }: {
-  items: NavEntry[]
-  pathname: string | null
+  items: NavEntry[];
+  pathname: string | null;
 }) {
-  const { setOpenMobile } = useSidebar()
-  const closeMobile = () => setOpenMobile(false)
+  const { setOpenMobile } = useSidebar();
+  const closeMobile = () => setOpenMobile(false);
 
   return (
-    <SidebarGroup>
-      <SidebarMenu className="gap-1">
-        {items.map((item) => {
-          const active = pathname === item.href
-          return (
-            <SidebarMenuItem key={item.href}>
-              <SidebarMenuButton
-                size="lg"
-                isActive={active}
-                aria-current={active ? "page" : undefined}
-                className="gap-3 px-3 text-[15px] data-active:bg-sidebar-primary data-active:font-semibold data-active:text-sidebar-primary-foreground"
-                render={<Link href={item.href} onClick={closeMobile} />}
-              >
-                <span className="font-mono text-xs opacity-70">{item.number}</span>
-                <span>{item.label}</span>
-              </SidebarMenuButton>
-              {item.children?.length ? (
-                <SidebarMenuSub>
-                  {item.children.map((child) => {
-                    const childActive = pathname === child.href
-                    return (
-                      <SidebarMenuSubItem key={child.href}>
-                        <SidebarMenuSubButton
-                          isActive={childActive}
-                          aria-current={childActive ? "page" : undefined}
-                          className="h-9"
-                          render={<Link href={child.href} onClick={closeMobile} />}
-                        >
-                          <span>{child.label}</span>
-                        </SidebarMenuSubButton>
-                      </SidebarMenuSubItem>
-                    )
-                  })}
-                </SidebarMenuSub>
-              ) : null}
-            </SidebarMenuItem>
-          )
-        })}
-      </SidebarMenu>
-    </SidebarGroup>
-  )
+    <nav aria-label="Principal">
+      <SidebarGroup>
+        <SidebarMenu className="gap-1">
+          {items.map((item) => {
+            const active = pathname === item.href;
+            return (
+              <SidebarMenuItem key={item.href}>
+                <SidebarMenuButton
+                  size="lg"
+                  isActive={active}
+                  aria-current={active ? "page" : undefined}
+                  className="gap-3 px-3 text-[15px] data-active:bg-sidebar-primary data-active:font-semibold data-active:text-sidebar-primary-foreground"
+                  render={<Link href={item.href} onClick={closeMobile} />}
+                >
+                  <span className="font-mono text-xs opacity-70 group-data-active/menu-button:opacity-100">
+                    {item.number}
+                  </span>
+                  <span>{item.label}</span>
+                </SidebarMenuButton>
+                {item.children?.length ? (
+                  <SidebarMenuSub>
+                    {item.children.map((child) => {
+                      const childActive = pathname === child.href;
+                      return (
+                        <SidebarMenuSubItem key={child.href}>
+                          <SidebarMenuSubButton
+                            isActive={childActive}
+                            aria-current={childActive ? "page" : undefined}
+                            className="h-9"
+                            render={
+                              <Link href={child.href} onClick={closeMobile} />
+                            }
+                          >
+                            <span>{child.label}</span>
+                          </SidebarMenuSubButton>
+                        </SidebarMenuSubItem>
+                      );
+                    })}
+                  </SidebarMenuSub>
+                ) : null}
+              </SidebarMenuItem>
+            );
+          })}
+        </SidebarMenu>
+      </SidebarGroup>
+    </nav>
+  );
 }
 
 export function SidebarNav({ items }: { items: NavEntry[] }) {
-  const pathname = usePathname()
-  return <NavItems items={items} pathname={pathname} />
+  const pathname = usePathname();
+  return <NavItems items={items} pathname={pathname} />;
 }

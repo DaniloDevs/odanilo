@@ -44,6 +44,7 @@ export async function AppSidebar() {
             alt={`Foto de ${profile.name}`}
             width={408}
             height={612}
+            sizes="88px"
             className="size-22 rounded-full bg-sidebar-accent object-cover object-top"
           />
           <span className="flex flex-col gap-1">
@@ -72,7 +73,7 @@ export async function AppSidebar() {
       <SidebarFooter className="gap-3 border-t border-sidebar-border p-6">
         <a
           href={`mailto:${profile.email}`}
-          className="text-sm break-all text-blue-300 hover:underline"
+          className="text-sm break-all text-sidebar-link hover:underline"
         >
           {profile.email}
         </a>

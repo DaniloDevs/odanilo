@@ -4,7 +4,7 @@ import type { Case } from "@/content"
 import { cn } from "@/lib/utils"
 
 const statusTone: Record<Case["status"]["tone"], string> = {
-  production: "text-green-700",
+  production: "text-success",
   development: "text-primary",
   internal: "text-muted-foreground",
 }

@@ -22,6 +22,8 @@ export default async function AboutPage() {
           alt={`Foto de ${profile.name}`}
           width={408}
           height={612}
+          sizes="280px"
+          preload
           className="h-90 w-70 flex-none rounded-3xl bg-muted object-cover object-top"
         />
         <div className="flex min-w-0 flex-1 basis-120 flex-col gap-4.5">

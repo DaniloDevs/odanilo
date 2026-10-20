@@ -11,7 +11,7 @@ export function ProjectRow({ item }: { item: OtherProject }) {
           <span
             className={cn(
               "font-mono text-xs",
-              item.highlight ? "text-amber-800" : "text-muted-foreground"
+              item.highlight ? "text-primary" : "text-muted-foreground"
             )}
           >
             {item.tag}

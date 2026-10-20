@@ -117,7 +117,7 @@ type CaseSection =
 // Cobre os diagramas dos cases (blueprint → vigência → registro; origens → produto → aprovação; ciclo de vida).
 type FlowStep = { kicker?: string; title: string; description?: string; tone?: "accent" | "dark"; via?: string }
 
-type OtherProject = { name; kind: "client" | "own" | "team"; note?; summary; stack: string[]; links: { label; href }[] }
+type OtherProject = { name; tag: string; highlight?: boolean; summary; stack: string[]; links: { label; href }[] }
 type Study = { name; summary; href }
 ```
 
