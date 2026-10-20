@@ -1,208 +1,99 @@
-"use client"
+import Image from "next/image"
+import Link from "next/link"
+import { Suspense } from "react"
 
-import * as React from "react"
-
+import { ExtLink } from "@/components/ext-link"
+import { NavItems, SidebarNav, type NavEntry } from "@/components/sidebar-nav"
+import { buttonVariants } from "@/components/ui/button"
 import {
   Sidebar,
   SidebarContent,
-  SidebarGroup,
+  SidebarFooter,
   SidebarHeader,
-  SidebarMenu,
-  SidebarMenuButton,
-  SidebarMenuItem,
-  SidebarMenuSub,
-  SidebarMenuSubButton,
-  SidebarMenuSubItem,
 } from "@/components/ui/sidebar"
-import { GalleryVerticalEndIcon } from "lucide-react"
+import { getCases, getProfile } from "@/content"
 
-// This is sample data.
-const data = {
-  navMain: [
+export async function AppSidebar() {
+  const [profile, cases] = await Promise.all([getProfile(), getCases()])
+
+  const items: NavEntry[] = [
+    { href: "/", label: "Início", number: "01" },
     {
-      title: "Getting Started",
-      url: "#",
-      items: [
-        {
-          title: "Installation",
-          url: "#",
-        },
-        {
-          title: "Project Structure",
-          url: "#",
-        },
-      ],
+      href: "/cases",
+      label: "Cases",
+      number: "02",
+      children: cases.map((item) => ({
+        href: `/cases/${item.slug}`,
+        label: item.title,
+      })),
     },
-    {
-      title: "Build Your Application",
-      url: "#",
-      items: [
-        {
-          title: "Routing",
-          url: "#",
-        },
-        {
-          title: "Data Fetching",
-          url: "#",
-          isActive: true,
-        },
-        {
-          title: "Rendering",
-          url: "#",
-        },
-        {
-          title: "Caching",
-          url: "#",
-        },
-        {
-          title: "Styling",
-          url: "#",
-        },
-        {
-          title: "Optimizing",
-          url: "#",
-        },
-        {
-          title: "Configuring",
-          url: "#",
-        },
-        {
-          title: "Testing",
-          url: "#",
-        },
-        {
-          title: "Authentication",
-          url: "#",
-        },
-        {
-          title: "Deploying",
-          url: "#",
-        },
-        {
-          title: "Upgrading",
-          url: "#",
-        },
-        {
-          title: "Examples",
-          url: "#",
-        },
-      ],
-    },
-    {
-      title: "API Reference",
-      url: "#",
-      items: [
-        {
-          title: "Components",
-          url: "#",
-        },
-        {
-          title: "File Conventions",
-          url: "#",
-        },
-        {
-          title: "Functions",
-          url: "#",
-        },
-        {
-          title: "next.config.js Options",
-          url: "#",
-        },
-        {
-          title: "CLI",
-          url: "#",
-        },
-        {
-          title: "Edge Runtime",
-          url: "#",
-        },
-      ],
-    },
-    {
-      title: "Architecture",
-      url: "#",
-      items: [
-        {
-          title: "Accessibility",
-          url: "#",
-        },
-        {
-          title: "Fast Refresh",
-          url: "#",
-        },
-        {
-          title: "Next.js Compiler",
-          url: "#",
-        },
-        {
-          title: "Supported Browsers",
-          url: "#",
-        },
-        {
-          title: "Turbopack",
-          url: "#",
-        },
-      ],
-    },
-    {
-      title: "Community",
-      url: "#",
-      items: [
-        {
-          title: "Contribution Guide",
-          url: "#",
-        },
-      ],
-    },
-  ],
-}
-export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
+    { href: "/docencia", label: "Docência", number: "03" },
+    { href: "/sobre", label: "Sobre", number: "04" },
+    { href: "/contato", label: "Contato", number: "05" },
+  ]
+
   return (
-    <Sidebar variant="floating" {...props}>
-      <SidebarHeader>
-        <SidebarMenu>
-          <SidebarMenuItem>
-            <SidebarMenuButton size="lg" render={<a href="#" />}>
-              <div className="flex aspect-square size-8 items-center justify-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground">
-                <GalleryVerticalEndIcon className="size-4" />
-              </div>
-              <div className="flex flex-col gap-0.5 leading-none">
-                <span className="font-medium">Documentation</span>
-                <span className="">v1.0.0</span>
-              </div>
-            </SidebarMenuButton>
-          </SidebarMenuItem>
-        </SidebarMenu>
+    <Sidebar>
+      <SidebarHeader className="gap-4 p-6">
+        <Link
+          href="/"
+          className="flex flex-col gap-4 rounded-md outline-hidden focus-visible:ring-2 focus-visible:ring-sidebar-ring"
+        >
+          <Image
+            src={profile.photo}
+            alt={`Foto de ${profile.name}`}
+            width={408}
+            height={612}
+            className="size-22 rounded-full bg-sidebar-accent object-cover object-top"
+          />
+          <span className="flex flex-col gap-1">
+            <span className="text-xl font-bold tracking-tight text-sidebar-accent-foreground">
+              {profile.name}
+            </span>
+            <span className="text-sm leading-snug">{profile.role}</span>
+            <span className="font-mono text-xs opacity-70">{profile.city}</span>
+          </span>
+        </Link>
+        <p className="flex items-center gap-2 rounded-lg bg-sidebar-accent px-3 py-2 text-[13px]">
+          <span
+            aria-hidden="true"
+            className="size-2 shrink-0 rounded-full bg-green-500"
+          />
+          {profile.availability}
+        </p>
       </SidebarHeader>
+
       <SidebarContent>
-        <SidebarGroup>
-          <SidebarMenu className="gap-2">
-            {data.navMain.map((item) => (
-              <SidebarMenuItem key={item.title}>
-                <SidebarMenuButton
-                  render={<a href={item.url} className="font-medium" />}
-                >
-                  {item.title}
-                </SidebarMenuButton>
-                {item.items?.length ? (
-                  <SidebarMenuSub className="ml-0 border-l-0 px-1.5">
-                    {item.items.map((item) => (
-                      <SidebarMenuSubItem key={item.title}>
-                        <SidebarMenuSubButton
-                          isActive={item.isActive}
-                          render={<a href={item.url} />}
-                        >
-                          {item.title}
-                        </SidebarMenuSubButton>
-                      </SidebarMenuSubItem>
-                    ))}
-                  </SidebarMenuSub>
-                ) : null}
-              </SidebarMenuItem>
-            ))}
-          </SidebarMenu>
-        </SidebarGroup>
+        <Suspense fallback={<NavItems items={items} pathname={null} />}>
+          <SidebarNav items={items} />
+        </Suspense>
       </SidebarContent>
+
+      <SidebarFooter className="gap-3 border-t border-sidebar-border p-6">
+        <a
+          href={`mailto:${profile.email}`}
+          className="text-sm break-all text-blue-300 hover:underline"
+        >
+          {profile.email}
+        </a>
+        <div className="flex flex-wrap gap-4 text-sm">
+          <ExtLink href={profile.links.linkedin} className="text-sidebar-foreground">
+            LinkedIn
+          </ExtLink>
+          <ExtLink href={profile.links.github} className="text-sidebar-foreground">
+            GitHub
+          </ExtLink>
+        </div>
+        <a
+          href={profile.links.academy}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={buttonVariants({ variant: "academy", size: "cta" })}
+        >
+          Techs Academy ↗
+          <span className="sr-only"> (abre em nova aba)</span>
+        </a>
+      </SidebarFooter>
     </Sidebar>
   )
 }
