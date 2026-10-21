@@ -1,6 +1,5 @@
-import Image from "next/image"
 import Link from "next/link"
-import { FolderKanban, GalleryVerticalEnd, GraduationCap, House, Mail, Server, User } from "lucide-react"
+import { FolderKanban, GraduationCap, House, Mail, User } from "lucide-react"
 import { Suspense } from "react"
 
 import { ExtLink } from "@/components/ext-link"
@@ -15,10 +14,10 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
 } from "@/components/ui/sidebar"
-import { getCases, getProfile } from "@/content"
+import { getProfile } from "@/content"
 
 export async function AppSidebar() {
-  const [profile] = await Promise.all([getProfile(), getCases()])
+  const profile = await getProfile()
   
   const items: NavEntry[] = [
     { href: "/", label: "Início", icon: <House /> },
@@ -38,13 +37,14 @@ export async function AppSidebar() {
       <SidebarHeader className="p-2 pt-4">
         <SidebarMenu>
           <SidebarMenuItem>
-            <SidebarMenuButton size="lg" className="h-16 gap-3 px-3">
-              <div className="flex aspect-square size-10 items-center justify-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground">
-                <Server className="size-5" />
-              </div>
+            <SidebarMenuButton
+              size="lg"
+              className="h-16 gap-3 px-3"
+              render={<Link href="/" aria-label={`${profile.name}, ir para o início`} />}
+            >
               <div className="flex flex-col gap-1 leading-none">
                 <span className="text-base font-semibold">{profile.name}</span>
-                <span className="text-[13px] opacity-70">Programador e Professor</span>
+                <span className="text-[13px] opacity-80">Programador e Professor</span>
               </div>
             </SidebarMenuButton>
           </SidebarMenuItem>
