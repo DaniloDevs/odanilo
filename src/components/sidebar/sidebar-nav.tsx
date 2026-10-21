@@ -37,7 +37,12 @@ export function NavItems({
       <SidebarGroup>
         <SidebarMenu className="gap-1">
           {items.map((item) => {
-            const active = pathname === item.href;
+            const active =
+              pathname !== null &&
+              (item.href === "/"
+                ? pathname === "/"
+                : pathname === item.href ||
+                  pathname.startsWith(`${item.href}/`));
             return (
               <SidebarMenuItem key={item.href}>
                 <SidebarMenuButton
